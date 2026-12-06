@@ -1,0 +1,17 @@
+{
+  "name": "agent-skills",
+  "owner": {
+    "name": "ubermuda"
+  },
+  "metadata": {
+    "description": "Geoffrey's skills and plugins for Claude, one plugin per topic."
+  },
+  "plugins": [
+    {
+      "name": "wow-forever",
+      "source": "./plugins/wow-forever",
+      "description": "Skills for World of Warcraft: Forever, starting with addon development.",
+      "version": "0.1.0"
+    }
+  ]
+}

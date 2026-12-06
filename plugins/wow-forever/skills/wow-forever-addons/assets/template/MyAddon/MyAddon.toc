@@ -1,0 +1,11 @@
+## Interface: 16001
+## Title: MyAddon
+## Notes: One line on what it does.
+## Author: ubermuda
+## Version: 0.1.0
+## SavedVariables: MyAddonDB
+## SavedVariablesPerCharacter: MyAddonCharDB
+## OptionalDeps: DaylightUI
+
+Core.lua
+Slash.lua

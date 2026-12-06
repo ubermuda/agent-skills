@@ -1,0 +1,11 @@
+{
+  "name": "wow-forever",
+  "version": "0.1.0",
+  "description": "Skills for World of Warcraft: Forever, starting with addon development.",
+  "author": {
+    "name": "ubermuda"
+  },
+  "repository": "https://github.com/ubermuda/agent-skills",
+  "license": "MIT",
+  "keywords": ["wow", "world-of-warcraft", "wow-forever", "addons", "lua"]
+}
