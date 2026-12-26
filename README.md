@@ -43,8 +43,8 @@ scripts/
 
 ```
 /plugin marketplace add ubermuda/agent-skills
-/plugin install wow-forever@agent-skills
-/plugin install app-principles@agent-skills
+/plugin install wow-forever@ubermuda-skills
+/plugin install app-principles@ubermuda-skills
 ```
 
 **claude.ai:** run `scripts/package-skill.sh plugins/<topic>/skills/<skill>`, then upload the `.skill` file it produces.
