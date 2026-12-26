@@ -1,0 +1,15 @@
+{
+  "name": "app-principles",
+  "version": "0.1.0",
+  "description": "Design and architecture principles to reuse in every app.",
+  "author": {
+    "name": "ubermuda"
+  },
+  "repository": "https://github.com/ubermuda/agent-skills",
+  "license": "MIT",
+  "keywords": [
+    "design",
+    "architecture",
+    "principles"
+  ]
+}

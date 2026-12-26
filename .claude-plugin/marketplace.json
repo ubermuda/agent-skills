@@ -12,6 +12,12 @@
       "source": "./plugins/wow-forever",
       "description": "Skills for World of Warcraft: Forever, starting with addon development.",
       "version": "0.1.0"
+    },
+    {
+      "name": "app-principles",
+      "source": "./plugins/app-principles",
+      "description": "Design and architecture principles to reuse in every app.",
+      "version": "0.1.0"
     }
   ]
 }
