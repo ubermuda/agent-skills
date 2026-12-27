@@ -18,6 +18,12 @@
       "source": "./plugins/app-principles",
       "description": "Design and architecture principles to reuse in every app.",
       "version": "0.1.0"
+    },
+    {
+      "name": "audit",
+      "source": "./plugins/audit",
+      "description": "Audit a whole project, one area at a time or all together.",
+      "version": "0.1.0"
     }
   ]
 }

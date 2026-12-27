@@ -1,0 +1,11 @@
+{
+  "name": "audit",
+  "version": "0.1.0",
+  "description": "Audit a whole project: security, bugs, data safety, performance, memory, architecture, accessibility, dependencies, and upkeep.",
+  "author": {
+    "name": "ubermuda"
+  },
+  "repository": "https://github.com/ubermuda/agent-skills",
+  "license": "MIT",
+  "keywords": ["audit", "security", "performance", "accessibility", "architecture"]
+}

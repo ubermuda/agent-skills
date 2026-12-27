@@ -45,6 +45,7 @@ scripts/
 /plugin marketplace add ubermuda/agent-skills
 /plugin install wow-forever@ubermuda-skills
 /plugin install app-principles@ubermuda-skills
+/plugin install audit@ubermuda-skills
 ```
 
 **claude.ai:** run `scripts/package-skill.sh plugins/<topic>/skills/<skill>`, then upload the `.skill` file it produces.
@@ -55,3 +56,4 @@ scripts/
 |---|---|---|
 | [wow-forever](plugins/wow-forever) | `wow-forever-addons` | Writing, fixing and shipping WoW Forever addons |
 | [app-principles](plugins/app-principles) | `app-design-principles`, `app-architecture-principles` | Design and architecture principles to reuse in every app |
+| [audit](plugins/audit) | `audit` | Audits of a whole project, from security to accessibility |
