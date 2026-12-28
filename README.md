@@ -55,5 +55,5 @@ scripts/
 | Plugin | Skills | Covers |
 |---|---|---|
 | [wow-forever](plugins/wow-forever) | `wow-forever-addons` | Writing, fixing and shipping WoW Forever addons |
-| [app-principles](plugins/app-principles) | `app-design-principles`, `app-architecture-principles` | Design and architecture principles to reuse in every app |
+| [app-principles](plugins/app-principles) | `app-design-principles`, `app-architecture-principles`, `cli-design-principles` | Design, architecture, and command line principles to reuse in every app |
 | [audit](plugins/audit) | `audit` | Audits of a whole project, from security to accessibility |

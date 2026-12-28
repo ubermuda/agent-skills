@@ -1,7 +1,7 @@
 {
   "name": "app-principles",
-  "version": "0.1.0",
-  "description": "Design and architecture principles to reuse in every app.",
+  "version": "0.2.0",
+  "description": "Design, architecture, and command line principles to reuse in every app.",
   "author": {
     "name": "ubermuda"
   },
@@ -10,6 +10,7 @@
   "keywords": [
     "design",
     "architecture",
+    "cli",
     "principles"
   ]
 }
