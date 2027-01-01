@@ -81,6 +81,7 @@ These come from an app the owner of this skill designed and used every day. They
 - ★ While an animation plays, hover effects and tooltips are off, or they flicker on what passes under a still pointer. Clicks still work.
 - ★ What expands or collapses slides. What appears or disappears fades.
 - ★ An item that moves is seen moving, unless the person just dragged it there.
+- ★ Menus and other things of the same kind open and close with the same animation everywhere, whatever is in them. Pick one as the standard.
 - ★ In a switch, the background of the chosen option slides to the next one.
 - ★ A highlight on what changed is calm, and fades in and out.
 - About 180 ms for what a click opens, and up to 380 ms for something that travels.
