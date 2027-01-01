@@ -1,6 +1,6 @@
 {
   "name": "app-principles",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "Design, architecture, and command line principles to reuse in every app.",
   "author": {
     "name": "ubermuda"

@@ -17,7 +17,7 @@
       "name": "app-principles",
       "source": "./plugins/app-principles",
       "description": "Design, architecture, and command line principles to reuse in every app.",
-      "version": "0.2.0"
+      "version": "0.3.0"
     },
     {
       "name": "audit",

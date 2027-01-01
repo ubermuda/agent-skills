@@ -60,6 +60,7 @@ These come from an app the owner of this skill designed and used every day. They
 ## Loading, success, and failure
 
 - ★ Every action that needs the server has a loading state and a success state: small cues on the thing that was used. Nobody waits for them.
+- ★ What the page fetches by itself, such as a count in a menu, has a light loading cue too, in the place where it will be.
 - The loading cue only appears after about 250 ms, so a fast answer doesn't flicker. Neither cue moves anything.
 - A failure puts things back as they were, and says what didn't work and what to do.
 - ★ Destructive actions ask first, in the app's own dialog. It names the thing and says whether it can be undone, and the button repeats the verb.
@@ -76,6 +77,8 @@ These come from an app the owner of this skill designed and used every day. They
 
 ## Motion
 
+- ★ Animate every change of view or place from the start, also in a prototype. The owner shouldn't have to ask. The months of a calendar slide, and cards that are sorted or grouped another way move to their new spot.
+- ★ While an animation plays, hover effects and tooltips are off, or they flicker on what passes under a still pointer. Clicks still work.
 - ★ What expands or collapses slides. What appears or disappears fades.
 - ★ An item that moves is seen moving, unless the person just dragged it there.
 - ★ In a switch, the background of the chosen option slides to the next one.
