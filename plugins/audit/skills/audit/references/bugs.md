@@ -37,6 +37,15 @@ A bug is a difference between what the project says or a person expects, and wha
 - Numbers: money in floats, rounding, integer overflow, and IDs too large for JavaScript.
 - Sorting without a tie-breaker, and pages that skip or repeat when something is added.
 
+**Every field, the same checks**
+
+Simple, and the most often missed. List every field in the pages, the API, the command line, and the agent tools, and try each of these in all of them:
+- Empty, and only spaces. Does it say "saved" when nothing was?
+- One more than the longest allowed. Is the limit in the page the same as in the server?
+- Several pasted lines in a field for one line. Do words run together?
+- Arabic or Hebrew, and a mix with English. Escape and Enter while an input method is composing (Japanese or Chinese).
+- Something that is gone by now, such as a deleted file or item. Does the message say so, or "try again"?
+
 **Places that should agree**
 - The same action or filter offered in two places, such as on an item and in a list of all items: do both work on the right thing and show the same?
 - Create and update, web and API and command line, both database drivers, client and server validation. Send the same odd input to each and compare.

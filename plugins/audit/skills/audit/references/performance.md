@@ -4,11 +4,13 @@ Measure first. Reading code tells you where to look, and is often wrong about wh
 
 ## Set up
 
+Nothing else may run on the machine: no other agents, tests, or builds. Check the load before you start, and throw away what was measured next to other work.
+
 1. Find out what fast means here: a target in the docs, or what the person waits for most, such as opening the main page, saving, and searching. Without a target, use as a guide: under 100 ms feels instant, under 1 second keeps the thought, and for web pages LCP under 2.5 s, INP under 200 ms, and CLS under 0.1.
 2. Build it as it ships, not in development mode.
 3. Fill it with an ordinary amount of data, and with 10 and 100 times as much. The shape matters more than the time: when ten times the data takes a hundred times as long, it will hurt someone later.
 4. Do a warm-up, then at least 20 runs. Report the median and the slowest 5%, the machine, and the data size. Test with several users at once too: run the slowest action nonstop, and time an ordinary one meanwhile.
-5. **Check that the work was done.** A version that fails quickly, answers from a cache, or stops saving looks fast. Compare the result as well as the time.
+5. **Check that the work was done.** A version that fails quickly, answers from a cache, or stops saving looks fast. Compare the result as well as the time. In the browser, look at a screenshot once: a sign-in or setup page is fast too.
 
 ## Where to look
 

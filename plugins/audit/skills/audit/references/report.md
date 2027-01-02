@@ -13,7 +13,7 @@ Write for the owner: someone who knows the product, has little time, and has to 
 ```markdown
 # <Project> <version> audit
 
-<Date, commit, areas covered, quick or full>
+<Date, commit, areas covered, quick or full, how many rounds and what the last one still found>
 
 <Two or three sentences: how the project is doing, how many findings, and the one or two things to fix before anything else.>
 
@@ -28,7 +28,7 @@ Write for the owner: someone who knows the product, has little time, and has to 
 **What happens:** <steps and result, with the numbers you measured>
 **Who it affects:** <which installs, users, or situations, and what it takes>
 **Where:** <file:line, and the siblings>
-**Fix:** <the smallest change that stops it, and how to check that it did>
+**Fix:** <the smallest change that stops it, whether you tried it, and how to check that it did>
 
 ## Fix soon
 <Medium: the same form, shorter>

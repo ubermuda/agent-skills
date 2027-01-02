@@ -27,6 +27,7 @@ Each area has its own guide. Read a guide when you start that area, so that its 
 - When the request names areas, do only those.
 - Otherwise do every area that applies, and say which ones don't. A command line tool has no accessibility audit of web pages, but it does have output, colors, and exit codes.
 - **Full** is the default, and it means that every part of the project gets looked at, side programs and command line tools too. **Quick** covers security, bugs, and data safety, runs the scanners, checks the riskiest flows, and says in the report that it was quick.
+- **Say the cost first.** Before a full audit of a large project, say in one or two sentences how many agents and rounds you plan, and that it can take hours and millions of tokens, and offer the quick one. Then start, unless the person is there to answer or the cost is theirs to approve.
 - With a limit on time or cost, keep all areas and cut depth in the least risky ones. Say where you cut.
 
 `references/tools.md` lists scanners and measuring tools for each language. `references/report.md` has the form of the report.
@@ -47,6 +48,9 @@ Without a map, everything looks equally risky, and nobody can tell what was left
 - **Every way in**: pages, API routes, webhooks, command line, agent tools, jobs, file imports, messages from other systems. For each: who can reach it, and what stops the others.
 - **What it keeps**: databases, files, caches, queues, and browser storage. For each: what writes, what deletes, and what limits its size.
 - **What it promises**: speed targets, privacy, "never deletes", supported versions, and accessibility level. A broken promise is a finding even where the code looks normal.
+- **What is new**: the features since the last release or audit. Ask of each what the older code assumed would never change. Once an item can move to another project, everything that remembered its first project is a candidate.
+- **What was rewritten.** After a move to another language or framework, list the bugs that the old version had fixed, from its history and tests, and try each again. They come back.
+- **Earlier audits.** Look for a report in the docs, the notes, and project memory, and otherwise ask the owner, without waiting for the answer. Note where it is, but don't read its findings yet: they would steer you. See "Auditing again".
 - **What was decided on purpose.** A recorded decision isn't a bug. Report it only when the reason no longer holds or the cost was missed, and say that it was a decision.
 - The three to seven **flows that matter most**, such as signing in, paying, saving, restoring a backup, and updating.
 
@@ -65,7 +69,7 @@ Look at the history too, when there is some: files that change often, and what e
 
 ## 2. Get it running
 
-Do this early, before reading everything: a problem you made happen is worth ten that you read. Build the project, run its tests, and start a local copy with realistic data: both a small set and one far larger than usual. Run it the way it ships, with the real web server and settings, because development servers hide problems and add others. Make at least two ordinary users where it has users. If a part can't run here, imitate that part, such as a stand-in for the mail server or the ignore rules without the image build. Only what still can't be tried stays at "read in the code", and the report says why. Write down the process ID of everything you start.
+Do this early, before reading everything: a problem you made happen is worth ten that you read. Build the project, run its tests, and start a local copy with realistic data: both a small set and one far larger than usual. Run it the way it ships, with the real web server and settings, because development servers hide problems and add others. Make one user of every kind that exists, such as owner, member, read-only, and invited, and a second one in another team or account. If a part can't run here, imitate that part, such as a stand-in for the mail server or the ignore rules without the image build. Only what still can't be tried stays at "read in the code", and the report says why. Write down the process ID of everything you start.
 
 Run the scanners from `references/tools.md`. Their output is a list of leads. A clean scan proves only that the scanner found nothing: check that it really scanned something.
 
@@ -80,6 +84,8 @@ Habits that find more:
 
 - Compare places that should match: the web and the API, create and update, one database driver and the other, the docs and the code. The odd one out is often wrong. Don't read for this: send the same odd input to each, and compare the answers and what was saved.
 - Try each limit and promise from just inside. If uploads may be 25 MB, send 24 MB through *every* way in. Libraries, proxies, and frameworks have limits of their own.
+- Use the interface as every kind of user, not only the API. Open each window and press each button as the one with the fewest rights: parts that are hidden for them are often still expected by the code around them.
+- Follow every error in the browser's console and the server's log to what the person sees. An error noted in passing is an unfinished candidate, and it may be the worst bug you have.
 - Read what the tests don't cover, and the paths for errors, retries, empty input, and stopping halfway.
 - Ask what happens the second time, at the same time, a year later, and at a hundred times the size.
 - When something protects against a kind of attack or mistake, list every place that should use it, and look for the one that goes around it.
@@ -88,6 +94,10 @@ Habits that find more:
 Write each candidate in the notes at once, with file and line. Don't judge it yet and don't stop at the first good one in a file.
 
 With subagents available and a project over about 20,000 lines without generated code, give each area to its own agent for a full audit. Give each one the map, the path of its guide, these ground rules, and its own copy of the project and ports. Ask it for candidates with evidence, not a report. Otherwise do the areas in turn.
+
+Performance and memory are the exception: do them alone, after the other agents are done, because their work makes every number wrong. Measure any time or size that another area reports again then too.
+
+When the agents are done, merge what they found: two areas often report one cause. Keep one list of findings and one of the kinds of mistakes, and give both to the next round.
 
 ## 4. Try to prove each one wrong
 
@@ -134,22 +144,28 @@ Rate what happens to real people in the way this project is really used, not how
 
 ## 6. Look again at the gaps
 
-One round misses a lot: separate audits of the same app come back with lists that differ in many places. So plan for a second round from the start, and don't write the report before it:
+One round misses a lot: separate audits of the same app come back with lists that differ in many places. So a full audit has two rounds. Don't write the report before the second:
 
 1. **Fill the blanks.** Open the coverage table. In a full audit no row stays open unless something outside your control prevents it, such as no account or no device. "Didn't get to it" is a reason to go on, and not an entry for the report.
 2. **Change direction.** Take each important part again, starting from the other side: from the stored data back to who can write it, from the error path instead of the good one, from a second user, or from the reader of an answer instead of its sender.
 3. **Question what you called fine.** Take the most important entries, above all "users can't reach each other's data", and ask what exactly was tried. If the evidence is three examples out of forty routes, it isn't checked yet.
 
-Turn what you learned into new questions: the kinds of mistakes found so far tell you how the authors think, and where else they would make them. Go on until a round brings nothing above Low.
+Turn what you learned into new questions: the kinds of mistakes found so far tell you how the authors think, and where else they would make them.
+
+With agents, split the second round by part of the project, such as server and interface, and not by area again. Give each one what was found and the kinds of mistakes, so that it looks elsewhere.
+
+Stop after two rounds, unless the owner asked for more, or the second one found something Critical or High: then do one more on the parts it was in. Say in the report what the last round still found. If that was more than small things, say that another round would probably find more.
 
 ## 7. Report
 
 Follow `references/report.md`. The first lines say how the project is doing and what to fix first. A short list that holds up beats a long one: small things go together in one place.
 
-Then read the report once more as someone who doubts it, line by line against your evidence. In a first draft some claims are always wrong or stronger than what was seen: a number that nobody measured, "reproduced" for something that was read, a statement about a screen that wasn't opened. Run `python3 scripts/check-report.py <report.md> <project>` from this skill's folder: it finds references that don't exist and prints the lines the others point to. "0 problems" only means that the lines exist, so read each one next to its claim. Check that each fix would stop the problem and doesn't break something else.
+Then read the report once more as someone who doubts it, line by line against your evidence. In a first draft some claims are always wrong or stronger than what was seen: a number that nobody measured, "reproduced" for something that was read, a statement about a screen that wasn't opened. Run `python3 scripts/check-report.py <report.md> <project>` from this skill's folder: it finds references that don't exist and prints the lines the others point to. "0 problems" only means that the lines exist, so read each one next to its claim. Try the fix for everything that is Medium or higher, on your copy: run the steps again with it, and the tests. The first idea often doesn't stop the problem. If you can't try it, write "not tried" next to it.
 
 At the end, stop everything you started, by process ID, and check that the project is unchanged.
 
 ## Auditing again
 
-When there is an earlier report, start from it: try each old finding again, and say fixed, still there, or left on purpose. Then look hardest at what changed since that commit, the fixes included, because fixes bring new problems. Leave out what the owner chose to leave, unless its harm has grown.
+Do the two rounds first, without reading what the earlier report found. Only then open it, try each old finding again, small ones too, and say fixed, still there, or left on purpose. What is still there and you missed goes into the report as well, marked as found earlier, and shows where your own look was thin.
+
+In the rounds, look hardest at what changed since that commit, the fixes included, because fixes bring new problems. A quick audit may start from the old report instead. Leave out what the owner chose to leave, unless its harm has grown.

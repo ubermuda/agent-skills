@@ -23,7 +23,7 @@
       "name": "audit",
       "source": "./plugins/audit",
       "description": "Audit a whole project, one area at a time or all together.",
-      "version": "0.1.0"
+      "version": "0.2.0"
     }
   ]
 }
